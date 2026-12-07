@@ -14,7 +14,7 @@ void IntroGame(){
   text("some small bugs and issues.", width/2, (height/5)*3.5);
   text("Please enjoy and Have fun with this Demo :D", width/2, (height/5)*4);
   
-  text("[Press K To Proceed]", width/2, (height/5)*4.5);
+  text("[Press O To Proceed]", width/2, (height/5)*4.5);
   
   /**
   textSize(60);

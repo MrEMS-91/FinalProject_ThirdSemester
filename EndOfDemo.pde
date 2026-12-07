@@ -17,4 +17,10 @@ void EndOfDemo(){
   textAlign(CENTER);
   textSize(60);
   text("Back to Main Menu [Press O]", width/2, (height/5)*4.5);
+  
+  fill(0, a);
+  if(a != 0){
+    a -= 15;
+  }
+  rect(0, 0, width, height);
 }

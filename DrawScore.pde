@@ -8,7 +8,7 @@ void DrawScore(){
     fill(255);
     textSize(30);
     textAlign(RIGHT);
-    text("DEC15 BUILD - DO NOT DISTRIBUTE", width-33, height-15);
+    text("DEC15 DEMO BUILD - DO NOT DISTRIBUTE", width-33, height-15);
     
     if(charID == 0) //Mr Cloud
     {

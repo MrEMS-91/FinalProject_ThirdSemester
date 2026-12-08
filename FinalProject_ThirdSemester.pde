@@ -590,8 +590,8 @@ void keyPressed(){
       //Goin' Right
       playerRight = true;
     }
-    if(key == 'z' || key == 'Z'){
-      //Shooting
+    if(key == 'k' || key == 'K'){
+      //Attacking
       playerAction = true;
     }
     if(key == 'r' || key == 'R')
@@ -735,8 +735,8 @@ void keyReleased(){
       //Not Goin' Right
       playerRight = false;
     }
-    if(key == 'z' || key == 'Z'){
-      //Not Shooting
+    if(key == 'k' || key == 'K'){
+      //Not Attacking
       playerAction = false;
     }
   }

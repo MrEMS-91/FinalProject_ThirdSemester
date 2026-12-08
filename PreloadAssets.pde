@@ -8,6 +8,17 @@ void PreloadAssets(){
   Stage1BG1 = loadImage("data/Images/BG/Stage1_Sky_NoStars.png");
   Stage1BG2 = loadImage("data/Images/BG/Stage1_Sky_OnlyStars.png");
   
+  //Character Sprites
+  for(int i = 0; i < pFrames; i++)
+  {
+    planeC[i] = loadImage("data/Images/Characters/Plane_MrCloud0" + (i+1) + ".png");
+    planeS[i] = loadImage("data/Images/Characters/Plane_Shinya0" + (i+1) + ".png");
+    planeI[i] = loadImage("data/Images/Characters/Plane_Shinya0" + (i+1) + ".png");
+    planeF[i] = loadImage("data/Images/Characters/Plane_Shinya0" + (i+1) + ".png");
+    planeM[i] = loadImage("data/Images/Characters/Plane_Shinya0" + (i+1) + ".png");
+    planeU[i] = loadImage("data/Images/Characters/Plane_Shinya0" + (i+1) + ".png");
+  }
+  
   //Character Texts
   charTextC = loadImage("data/Images/UI/Menus/Locked_Text.png");
   charTextS = loadImage("data/Images/UI/Menus/Shinya_Text.png");
@@ -44,4 +55,19 @@ void PreloadAssets(){
   BossFightBottom = loadImage("data/Images/UI/TitleCards/BossFightBlackFXBottom.png");
   LowHealthEffect1 = loadImage("data/Images/UI/HUD/LowHealthEffect.png");
   LowHealthEffect2 = loadImage("data/Images/UI/HUD/LowHealthEffect_ALT.png");
+  
+  //SoundTest Stuff
+  CheckersBGblue = loadImage("data/Images/UI/Menus/Checker_Texture_Blue.png");
+  SoundTestBorder = loadImage("data/Images/UI/Menus/SoundTestBorder.png");
+  SoundTestPause = loadImage("data/Images/UI/Menus/SoundTestPause.png");
+  SoundTestPlay = loadImage("data/Images/UI/Menus/SoundTestPlay.png");
+  AlbumArtESCHATOS = loadImage("data/Images/AlbumArts/AlbumArtESCHATOS.png");
+  AlbumArtMamorukun = loadImage("data/Images/AlbumArts/AlbumArtMamorukun.png");
+  AlbumArtNatsukiChronicles = loadImage("data/Images/AlbumArts/AlbumArtNatsukiChronicles.png");
+  AlbumArtUnknown = loadImage("data/Images/AlbumArts/AlbumArtNotFound.png");
+  AlbumArtFNaFWorld = loadImage("data/Images/AlbumArts/AlbumArtFNaFWorld.png");
+  AlbumArtFuryRage = loadImage("data/Images/AlbumArts/AlbumArtFuryRage.png");
+  AlbumArtGINGAFORCE = loadImage("data/Images/AlbumArts/AlbumArtGINGAFORCE.png");
+  AlbumArtTouhou6 = loadImage("data/Images/AlbumArts/AlbumArtTouhou6New.png");
+  AlbumArtTouhou8 = loadImage("data/Images/AlbumArts/AlbumArtTouhou8.png");
 }

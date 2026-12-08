@@ -22,11 +22,13 @@ void DrawScore(){
       text("HP: " + healthPlayer, 300, height-60);
       
       if(healthPlayer >= 15)
-      {     
+      {
+        imageMode(CORNER);
         image(portraitC1, pAX, pAY, pASX/2, pASY/2);
       }
       else
-      {     
+      {
+        imageMode(CORNER);
         image(portraitC2, pAX, pAY, pASX/2, pASY/2);
       }
     }
@@ -42,11 +44,13 @@ void DrawScore(){
       text("HP: " + healthPlayer, 300, height-60);
       
       if(healthPlayer >= 15)
-      {     
+      {   
+        imageMode(CORNER);
         image(portraitS1, pAX, pAY, pASX/2, pASY/2);
       }
       else
       {     
+        imageMode(CORNER);
         image(portraitS2, pAX, pAY, pASX/2, pASY/2);
       }
     }
@@ -62,11 +66,13 @@ void DrawScore(){
       text("HP: " + healthPlayer, 300, height-60);
       
       if(healthPlayer >= 15)
-      {     
+      {  
+        imageMode(CORNER);
         image(portraitI1, pAX, pAY, pASX/2, pASY/2);
       }
       else
       {     
+        imageMode(CORNER);
         image(portraitI2, pAX, pAY, pASX/2, pASY/2);
       }
     }
@@ -83,10 +89,12 @@ void DrawScore(){
       
       if(healthPlayer >= 15)
       {     
+        imageMode(CORNER);
         image(portraitF1, pAX, pAY, pASX/2, pASY/2);
       }
       else
       {     
+        imageMode(CORNER);
         image(portraitF2, pAX, pAY, pASX/2, pASY/2);
       }
     }
@@ -103,10 +111,12 @@ void DrawScore(){
       
       if(healthPlayer >= 15)
       {     
+        imageMode(CORNER);
         image(portraitM1, pAX, pAY, pASX/2, pASY/2);
       }
       else
       {     
+        imageMode(CORNER);
         image(portraitM2, pAX, pAY, pASX/2, pASY/2);
       }
     }
@@ -123,17 +133,19 @@ void DrawScore(){
       
       if(healthPlayer >= 15)
       {     
+        imageMode(CORNER);
         image(portraitU1, pAX, pAY, pASX/2, pASY/2);
       }
       else
       {     
+        imageMode(CORNER);
         image(portraitU2, pAX, pAY, pASX/2, pASY/2);
       }
     }
   } 
   if(timerTrans != 0)
   {
-    timerTrans-= 1;
+    timerTrans -= 1;
   }
   else if(timerTrans == 0)
   {

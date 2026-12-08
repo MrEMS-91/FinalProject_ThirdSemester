@@ -16,16 +16,20 @@ void PreloadSounds()
   musMrCloudStage = minim.loadFile("data/BGM/musMrCloudTheme.mp3");
   musShinyaStage = minim.loadFile("data/BGM/musShinyaTheme.mp3");
   musVictory = minim.loadFile("data/BGM/musVictoryJingle.mp3");
+  musVictory.setGain(-5);
   
   //Secret Characters Melodies
   musInskiStage = minim.loadFile("data/BGM/musInskiTheme.mp3");
   musMarisaStage = minim.loadFile("data/BGM/musMarisaTheme.mp3");
   musSakuyaStage = minim.loadFile("data/BGM/musSakuyaTheme.mp3");
+  musSakuyaStage.setGain(+15);
   
   musFoxyStage = minim.loadFile("data/BGM/musFoxyTheme.mp3");
   musFoxyVictory = minim.loadFile("data/BGM/musVictoryJingleFoxy.mp3");
   musFoxyGameOver = minim.loadFile("data/BGM/musGameOverFoxy.mp3"); //Game Over (Foxy)
+  musFoxyGameOver.setGain(+10);
   musFoxyEndOfDemo = minim.loadFile("data/BGM/musEndOfDemoFoxy.mp3"); //End of Demo (Foxy)
+  musFoxyEndOfDemo.setGain(+10);
   
   //Unused Melodies, Exclusive of the SoundTest
   musCharSelect = minim.loadFile("data/BGM/musCharacterSelect.mp3");
@@ -59,8 +63,4 @@ void PreloadSounds()
   
   //Bosses Sounds
   
-  
-  /**
-  This Whole section is for the Assets from the Game, BECAUSE PROCESSING DIDNT WANTED TO LOAD THEM IN A SEPARATED FUNCTION
-  **/
 }

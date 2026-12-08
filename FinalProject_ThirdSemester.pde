@@ -17,7 +17,7 @@ AudioPlayer seDeath, seInskiDeath, seFoxyDeath, seTouhouDeath;
 //The Music Loops
 int musMainMenuLoopStart = 2998, musMainMenuLoopEnd = 74998;
 int musGameOverLoopStart = 81879, musGameOverLoopEnd = 104470;
-int musBossFightLoopStart = 5055, musBossFightLoopEnd = 5914;
+int musBossFightLoopStart = 5055, musBossFightLoopEnd = 65914;
 int musPinchModeBossFightLoopStart = 6151, musPinchModeBossFightLoopEnd = 61535;
 int musEndOfDemoLoopStart = 10126, musEndOfDemoLoopEnd = 70748;
 int musFoxyGameOverLoopStart = 0, musFoxyGameOverLoopEnd = 92750;
@@ -48,6 +48,8 @@ float soundTestID;
 float weaponID;
 int healthPlayer;
 int pAX, pAY, pASX = 583, pASY = 700;
+int dA = 0;
+boolean showColl;
 
 //Game Variables
 int gameState;
@@ -78,6 +80,7 @@ Remember:
   5 is Sakuya (Secret, Touhou)
 **/
 int score;
+int highScore;
 boolean spawnHealthPoints, spawnWeaponUpgrades; 
 int healthBoss;
 
@@ -89,8 +92,19 @@ boolean hardCore;
 //Preloading the Assets
 PImage charTextC, charTextS, charTextI, charTextF, charTextM, charTextU, charTextL;
 PImage portraitC1, portraitC2, portraitS1, portraitS2, portraitI1, portraitI2, portraitI3, portraitF1, portraitF2, portraitF3, portraitM1, portraitM2, portraitM3, portraitU1, portraitU2, portraitU3;
-PImage MenuBG, MenuFG, CheckersBGblack;
-PImage LowHealthEffect1, LowHealthEffect2, RoundStartTop, RoundStartText, RoundStartBottom, BossFightTop, BossFightText, BossFightBottom;
+PImage MenuBG, MenuFG, CheckersBGblack, CheckersBGblue, SoundTestBorder;
+PImage LowHealthEffect1, LowHealthEffect2, RoundStartTop, RoundStartText, RoundStartBottom, BossFightTop, BossFightText, BossFightBottom, SoundTestPlay, SoundTestPause;
+PImage AlbumArtESCHATOS, AlbumArtMamorukun, AlbumArtNatsukiChronicles, AlbumArtUnknown, AlbumArtFNaFWorld, AlbumArtFuryRage, AlbumArtGINGAFORCE, AlbumArtTouhou6, AlbumArtTouhou8;
+
+int pFrames = 2;
+int sprFrame;
+
+PImage[] planeC = new PImage[pFrames];
+PImage[] planeS = new PImage[pFrames];
+PImage[] planeI = new PImage[pFrames];
+PImage[] planeF = new PImage[pFrames];
+PImage[] planeM = new PImage[pFrames];
+PImage[] planeU = new PImage[pFrames];
 
 PImage Stage1BG1, Stage1BG2;
 float bgX1;
@@ -102,6 +116,7 @@ int timerTrans;
 float effectSpeedX = 8;
 
 void setup(){
+  score = 0;
   a = 255;
   charID = 0;
   background(0);
@@ -126,16 +141,14 @@ void setup(){
   isInskiSecretActive = false;
   isFoxyFightersSecretActive = false;
   
-  //The Moveset is Inactive
-  playerX = width/4;
-  playerY = height/2;
-  playerLeft = false;
-  playerRight = false;
-  playerUp = false;
-  playerDown = false;
-  playerAction = false;
+  PrepareRound();
+  
   spawnHealthPoints = true;
   spawnWeaponUpgrades = true;
+  
+  highScore = 19870;
+  dA = 0;
+  showColl = false;
   
   //The Secret Inputs are Inactive
   keyDPressed = false;
@@ -217,54 +230,54 @@ void draw(){
       {
       musMrCloudStage.play();
       
-        if(musMrCloudStage.position() >= musFoxyEndOfDemoLoopEnd)
+        if(musMrCloudStage.position() >= musMrCloudStageLoopEnd)
         {
-          musMrCloudStage.cue(musFoxyEndOfDemoLoopStart);
+          musMrCloudStage.cue(musMrCloudStageLoopStart);
         }
       }
       else if(charID == 1)
       {
         musShinyaStage.play();
       
-        if(musShinyaStage.position() >= musFoxyEndOfDemoLoopEnd)
+        if(musShinyaStage.position() >= musShinyaStageLoopEnd)
         {
-          musShinyaStage.cue(musFoxyEndOfDemoLoopStart);
+          musShinyaStage.cue(musShinyaStageLoopStart);
         }
       }
       else if(charID == 2)
       {
         musInskiStage.play();
       
-        if(musInskiStage.position() >= musFoxyEndOfDemoLoopEnd)
+        if(musInskiStage.position() >= musInskiStageLoopEnd)
         {
-          musInskiStage.cue(musFoxyEndOfDemoLoopStart);
+          musInskiStage.cue(musInskiStageLoopStart);
         }
       }
       else if(charID == 3)
       {
         musFoxyStage.play();
         
-        if(musFoxyStage.position() >= musFoxyEndOfDemoLoopEnd)
+        if(musFoxyStage.position() >= musFoxyStageLoopEnd)
         {
-          musFoxyStage.cue(musFoxyEndOfDemoLoopStart);
+          musFoxyStage.cue(musFoxyStageLoopStart);
         }
       }
       else if(charID == 4)
       {
         musMarisaStage.play();
         
-        if(musMarisaStage.position() >= musFoxyEndOfDemoLoopEnd)
+        if(musMarisaStage.position() >= musMarisaStageLoopEnd)
         {
-          musMarisaStage.cue(musFoxyEndOfDemoLoopStart);
+          musMarisaStage.cue(musMarisaStageLoopStart);
         }
       }
       else if(charID == 5)
       {
         musSakuyaStage.play();
         
-        if(musSakuyaStage.position() >= musFoxyEndOfDemoLoopEnd)
+        if(musSakuyaStage.position() >= musSakuyaStageLoopEnd)
         {
-          musSakuyaStage.cue(musFoxyEndOfDemoLoopStart);
+          musSakuyaStage.cue(musSakuyaStageLoopStart);
         }
       }
     }
@@ -274,9 +287,9 @@ void draw(){
       DrawBoss();
 
         
-      if(musBossFight.position() >= musFoxyEndOfDemoLoopEnd)
+      if(musBossFight.position() >= musBossFightLoopEnd)
       {
-        musBossFight.cue(musFoxyEndOfDemoLoopStart);
+        musBossFight.cue(musBossFightLoopStart);
       }
     }
     else if(roundState == 2) //THE SECRET BOSSFIGHT!
@@ -284,9 +297,9 @@ void draw(){
       DrawEnemies();
       DrawBoss();
         
-      if(musPinchModeBossFight.position() >= musFoxyEndOfDemoLoopEnd)
+      if(musPinchModeBossFight.position() >= musPinchModeBossFightLoopEnd)
       {
-        musPinchModeBossFight.cue(musFoxyEndOfDemoLoopStart);
+        musPinchModeBossFight.cue(musPinchModeBossFightLoopStart);
       }
     }
     else if(roundState == 3) //YAY, YOU WON!!
@@ -311,9 +324,9 @@ void draw(){
       seFoxyDeath.play();
       musFoxyGameOver.play();
       
-      if(musFoxyGameOver.position() >= musFoxyEndOfDemoLoopEnd)
+      if(musFoxyGameOver.position() >= musFoxyGameOverLoopEnd)
       {
-        musFoxyGameOver.cue(musFoxyEndOfDemoLoopStart);
+        musFoxyGameOver.cue(musFoxyGameOverLoopStart);
       }
     }
     else if(charID == 2)
@@ -383,11 +396,150 @@ void draw(){
     {
       if(soundTestID == 0)
       {
+        StopAllSongs();
         musMainMenu.play();
         if(musMainMenu.position() >= musMainMenuLoopEnd){
           musMainMenu.cue(musMainMenuLoopStart);
         }
       }
+      else if(soundTestID == 1)
+      {
+        StopAllSongs();
+        musCharSelect.play();
+        if(musCharSelect.position() >= musCharSelectLoopEnd){
+          musCharSelect.cue(musCharSelectLoopStart);
+        }
+      }
+      else if(soundTestID == 2)
+      {
+        StopAllSongs();
+        musCodeMenu.play();
+        if(musCodeMenu.position() >= musCodeMenuLoopEnd){
+          musCodeMenu.cue(musCodeMenuLoopStart);
+        }
+      }
+      else if(soundTestID == 3)
+      {
+        StopAllSongs();
+        musMrCloudStage.play();
+        if(musMrCloudStage.position() >= musMrCloudStageLoopEnd)
+        {
+          musMrCloudStage.cue(musMrCloudStageLoopStart);
+        }
+      }
+      else if(soundTestID == 4)
+      {
+        StopAllSongs();
+        musShinyaStage.play();
+        if(musShinyaStage.position() >= musShinyaStageLoopEnd)
+        {
+          musShinyaStage.cue(musShinyaStageLoopStart);
+        }
+      }
+      else if(soundTestID == 5)
+      {
+        StopAllSongs();
+        musInskiStage.play();
+        if(musInskiStage.position() >= musInskiStageLoopEnd)
+        {
+          musInskiStage.cue(musInskiStageLoopStart);
+        }
+      }
+      else if(soundTestID == 6)
+      {
+        StopAllSongs();
+        musFoxyStage.play();
+        if(musFoxyStage.position() >= musFoxyStageLoopEnd)
+        {
+          musFoxyStage.cue(musFoxyStageLoopStart);
+        }
+      }
+      else if(soundTestID == 7)
+      {
+        StopAllSongs();
+        musMarisaStage.play();
+        if(musMarisaStage.position() >= musMarisaStageLoopEnd)
+        {
+          musMarisaStage.cue(musMarisaStageLoopStart);
+        }
+      }
+      else if(soundTestID == 8)
+      {
+        StopAllSongs();
+        musSakuyaStage.play();
+        if(musSakuyaStage.position() >= musSakuyaStageLoopEnd)
+        {
+          musSakuyaStage.cue(musSakuyaStageLoopStart);
+        }
+      }
+      else if(soundTestID == 9)
+      {
+        StopAllSongs();
+        musBossFight.play();
+        if(musBossFight.position() >= musBossFightLoopEnd)
+        {
+          musBossFight.cue(musBossFightLoopStart);
+        }
+      }
+      else if(soundTestID == 10)
+      {
+        StopAllSongs();
+        musPinchModeBossFight.play();
+        if(musPinchModeBossFight.position() >= musPinchModeBossFightLoopEnd)
+        {
+          musPinchModeBossFight.cue(musPinchModeBossFightLoopStart);
+        }
+      }
+      else if(soundTestID == 11)
+      {
+        StopAllSongs();
+        musVictory.play();
+      }
+      else if(soundTestID == 12)
+      {
+        StopAllSongs();
+        musFoxyVictory.play();
+      }
+      else if(soundTestID == 13)
+      {
+        StopAllSongs();
+        musGameOver.play();
+        if(musGameOver.position() >= musGameOverLoopEnd)
+        {
+          musGameOver.cue(musGameOverLoopStart);
+        }
+      }
+      else if(soundTestID == 14)
+      {
+        StopAllSongs();
+        musFoxyGameOver.play();
+        if(musFoxyGameOver.position() >= musFoxyGameOverLoopEnd)
+        {
+          musFoxyGameOver.cue(musFoxyGameOverLoopStart);
+        }
+      }
+      else if(soundTestID == 15)
+      {
+        StopAllSongs();
+        musEndOfDemo.play();
+        if(musEndOfDemo.position() >= musEndOfDemoLoopEnd)
+        {
+          musEndOfDemo.cue(musEndOfDemoLoopStart);
+        }
+      }
+      else if(soundTestID == 16)
+      {
+        StopAllSongs();
+        musFoxyEndOfDemo.play();
+        if(musFoxyEndOfDemo.position() >= musFoxyEndOfDemoLoopEnd)
+        {
+          musFoxyEndOfDemo.cue(musFoxyEndOfDemoLoopStart);
+        }
+      }
+    }
+    else
+    {
+      StopAllSongs();
     }
   }
 }
@@ -437,9 +589,8 @@ void keyPressed(){
     }
     else
     {
-      timerTrans = 25;
-      bgX1 = 0;
-      bgX2 = width;
+      PrepareRound();
+      
       StopAllSongs();
       seCharLocked.rewind();
       seCharLocked.pause();
@@ -455,9 +606,8 @@ void keyPressed(){
   //Retry the Game (Game Over)
   if(gameState == 3 && (key == 'K' || key == 'k'))
   {
-    timerTrans = 45;
-    bgX1 = 0;
-    bgX2 = width;
+    PrepareRound();
+      
     StopAllSongs();
     
     seMenuConfirm.play();
@@ -594,6 +744,20 @@ void keyPressed(){
       //Attacking
       playerAction = true;
     }
+    if(key == 'P' || key == 'p'){
+      //Next Character
+      if(showColl == false)
+      {
+        showColl = true;
+        dA = 150;
+      }
+      else
+      {
+        showColl = false;
+        dA = 0;
+      }
+    }
+  
     if(key == 'r' || key == 'R')
     {
       healthPlayer = 0;
@@ -644,10 +808,12 @@ void keyPressed(){
       //Previous Song
       if(soundTestID == 0)
       {
+        StopAllSongs();
         soundTestID = 16;
       }
       else
       {
+        StopAllSongs();
         soundTestID -= 1;
       }
     }

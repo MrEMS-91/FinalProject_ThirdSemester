@@ -24,7 +24,7 @@ void PreloadAssets(){
   charTextC = loadImage("data/Images/UI/Menus/Locked_Text.png");
   charTextS = loadImage("data/Images/UI/Menus/Shinya_Text.png");
   charTextI = loadImage("data/Images/UI/Menus/Locked_Text.png");
-  charTextF = loadImage("data/Images/UI/Menus/Locked_Text.png");
+  charTextF = loadImage("data/Images/UI/Menus/Foxy_Text.png");
   charTextM = loadImage("data/Images/UI/Menus/Locked_Text.png");
   charTextU = loadImage("data/Images/UI/Menus/Locked_Text.png");
   charTextL = loadImage("data/Images/UI/Menus/Locked_Text.png");

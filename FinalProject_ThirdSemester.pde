@@ -93,7 +93,7 @@ boolean hardCore;
 PImage charTextC, charTextS, charTextI, charTextF, charTextM, charTextU, charTextL;
 PImage portraitC1, portraitC2, portraitS1, portraitS2, portraitI1, portraitI2, portraitI3, portraitF1, portraitF2, portraitF3, portraitM1, portraitM2, portraitM3, portraitU1, portraitU2, portraitU3;
 PImage MenuBG, MenuFG, CheckersBGblack, CheckersBGblue, SoundTestBorder;
-PImage LowHealthEffect1, LowHealthEffect2, RoundStartTop, RoundStartText, RoundStartBottom, BossFightTop, BossFightText, BossFightBottom, SoundTestPlay, SoundTestPause;
+PImage LowHealthEffect1, LowHealthEffect2, RoundStartTop, RoundStartText, RoundStartBottom, BossFightTop, BossFightText, BossFightBottom, SoundTestPlay, SoundTestPause, CRTEffect1, CRTEffect2;
 PImage AlbumArtESCHATOS, AlbumArtMamorukun, AlbumArtNatsukiChronicles, AlbumArtUnknown, AlbumArtFNaFWorld, AlbumArtFuryRage, AlbumArtGINGAFORCE, AlbumArtTouhou6, AlbumArtTouhou8;
 
 int pFrames = 2;
@@ -106,11 +106,13 @@ PImage[] planeF = new PImage[pFrames];
 PImage[] planeM = new PImage[pFrames];
 PImage[] planeU = new PImage[pFrames];
 
-PImage Stage1BG1, Stage1BG2;
+PImage Stage1BG1, Stage1BG2, Stage1BG3;
 float bgX1;
 float bgX2;
+float bgX3;
+float bgX4;
 float a;
-float bgSpeedX1, bgSpeedX2, bgSpeedX3;
+float bgSpeedX1, bgSpeedX2, bgSpeedX3, bgSpeedX4;
 float roundStartX1, roundStartX2, roundStartX3, bossFightX1, bossFightY1, bossFightY2;
 int timerTrans;
 float effectSpeedX = 8;

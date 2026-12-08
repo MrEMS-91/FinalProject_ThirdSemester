@@ -7,6 +7,7 @@ void PreloadAssets(){
   //Demo Stages
   Stage1BG1 = loadImage("data/Images/BG/Stage1_Sky_NoStars.png");
   Stage1BG2 = loadImage("data/Images/BG/Stage1_Sky_OnlyStars.png");
+  Stage1BG3 = loadImage("data/Images/BG/Stage1_Cloud1.png");
   
   //Character Sprites
   for(int i = 0; i < pFrames; i++)
@@ -55,6 +56,8 @@ void PreloadAssets(){
   BossFightBottom = loadImage("data/Images/UI/TitleCards/BossFightBlackFXBottom.png");
   LowHealthEffect1 = loadImage("data/Images/UI/HUD/LowHealthEffect.png");
   LowHealthEffect2 = loadImage("data/Images/UI/HUD/LowHealthEffect_ALT.png");
+  CRTEffect1 = loadImage("data/Images/UI/HUD/CRT TV Effect 1.png");
+  CRTEffect2 = loadImage("data/Images/UI/HUD/CRT TV Effect 2.png");
   
   //SoundTest Stuff
   CheckersBGblue = loadImage("data/Images/UI/Menus/Checker_Texture_Blue.png");

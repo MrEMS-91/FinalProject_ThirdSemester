@@ -12,5 +12,6 @@ void PrepareRound()
   bgX1 = 0;
   roundStartX1 = 0;
   bgX2 = width;
+  bgX4 = width*2;
   score = 0;
 }

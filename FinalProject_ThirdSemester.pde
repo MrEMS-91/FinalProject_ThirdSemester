@@ -46,6 +46,7 @@ boolean playerLeft, playerRight, playerUp, playerDown, playerAction;
 boolean soundTestPlay;
 float soundTestID;
 float weaponID;
+float weaponEnemy1, weaponEnemyBoss1;
 int healthPlayer;
 int pAX, pAY, pASX = 583, pASY = 700;
 int dA = 0;

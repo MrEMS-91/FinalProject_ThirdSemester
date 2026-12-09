@@ -1,6 +1,8 @@
 void CharStats(){
   if(hardCore == false)
   {
+    healthBoss = 50;
+    
     if(charID == 0) //Mr Cloud
     {
       healthPlayer = 100;
@@ -35,6 +37,8 @@ void CharStats(){
   else
   {
     healthPlayer = 10;
+    healthBoss = 75;
+    
     if(charID == 0) //Mr Cloud
     {
       playerSpeedX = 10;

@@ -12,7 +12,7 @@ void GameOver(){
   if(score >= highScore)
   {
     fill(255, 247, 3);
-    score = highScore;
+    highScore = score;
     text("NEW HIGH SCORE!", width/2, (height/5)*3.5);
   }
   text("Retry [Press K]    Back to Main Menu [Press O]", width/2, (height/5)*4.5);

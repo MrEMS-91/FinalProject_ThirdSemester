@@ -51,6 +51,8 @@ int healthPlayer;
 int pAX, pAY, pASX = 583, pASY = 700;
 int dA = 0;
 boolean showColl;
+float bossTimer;
+float levelTimer = 255;
 
 //Game Variables
 int gameState;
@@ -92,8 +94,9 @@ boolean hardCore;
 
 //Preloading the Assets
 PImage charTextC, charTextS, charTextI, charTextF, charTextM, charTextU, charTextL;
-PImage portraitC1, portraitC2, portraitS1, portraitS2, portraitI1, portraitI2, portraitI3, portraitF1, portraitF2, portraitF3, portraitM1, portraitM2, portraitM3, portraitU1, portraitU2, portraitU3;
-PImage MenuBG, MenuFG, CheckersBGblack, CheckersBGblue, SoundTestBorder;
+PImage portraitC1, portraitC2, portraitS1, portraitS2, portraitI1, portraitI2, portraitI3, portraitF1, portraitF2, portraitF3, portraitM1, portraitM2, portraitM3, portraitU1, portraitU2, portraitU3, portraitB1, portraitB2, portraitT;
+PImage hudWeaponR, hudWeaponB, hudWeaponG, hudWeaponY, hudWeaponP, hudWeaponI;
+PImage MenuBG, MenuFG, CheckersBGblack, CheckersBGblue, SoundTestBorder, blackSquare;
 PImage LowHealthEffect1, LowHealthEffect2, RoundStartTop, RoundStartText, RoundStartBottom, BossFightTop, BossFightText, BossFightBottom, SoundTestPlay, SoundTestPause, CRTEffect1, CRTEffect2;
 PImage AlbumArtESCHATOS, AlbumArtMamorukun, AlbumArtNatsukiChronicles, AlbumArtUnknown, AlbumArtFNaFWorld, AlbumArtFuryRage, AlbumArtGINGAFORCE, AlbumArtTouhou6, AlbumArtTouhou8;
 
@@ -229,6 +232,24 @@ void draw(){
     {
       DrawEnemies();
       
+    
+    if(bossTimer != 0)
+    {
+      bossTimer -= 1;
+    }
+    else if(bossTimer == 0)
+    {
+      PrepareTextTransition();
+      if(hardCore == true)
+      {
+        roundState = 2;
+      }
+      else
+      {
+        roundState = 1;
+      }
+    }
+      
       if(charID == 0)
       {
       musMrCloudStage.play();
@@ -288,8 +309,8 @@ void draw(){
     {
       DrawEnemies();
       DrawBoss();
-
-        
+      
+      musBossFight.play();
       if(musBossFight.position() >= musBossFightLoopEnd)
       {
         musBossFight.cue(musBossFightLoopStart);
@@ -299,7 +320,8 @@ void draw(){
     {
       DrawEnemies();
       DrawBoss();
-        
+      
+      musPinchModeBossFight.play();
       if(musPinchModeBossFight.position() >= musPinchModeBossFightLoopEnd)
       {
         musPinchModeBossFight.cue(musPinchModeBossFightLoopStart);
@@ -314,6 +336,16 @@ void draw(){
       else
       {
         musVictory.play();
+      }
+      
+      if(levelTimer != 0)
+      {
+        levelTimer -= 1;
+      }
+      else if(levelTimer == 0)
+      {
+        gameState = 4;
+        a = 255;
       }
     }
   }
@@ -558,7 +590,7 @@ void keyPressed(){
     seMenuSelect.pause();
     seMenuConfirm.play();
     gameState = 1;
-    roundState = 0;
+    PrepareRound();
     a = 255;
   }
   if(gameState == 1 && (key == 'K' || key == 'k')) //Start Journey
@@ -593,16 +625,16 @@ void keyPressed(){
     else
     {
       PrepareRound();
-      
       StopAllSongs();
       seCharLocked.rewind();
       seCharLocked.pause();
       seMenuSelect.rewind();
       seMenuSelect.pause();
+      seCharConfirm.rewind();
+      seCharConfirm.pause();
       seCharConfirm.play();
       CharStats();
       gameState = 2;
-      roundState = 0;
       a = 255;
     }
   }
@@ -610,6 +642,8 @@ void keyPressed(){
   if(gameState == 3 && (key == 'K' || key == 'k'))
   {
     PrepareRound();
+    seMenuConfirm.rewind();
+    seMenuConfirm.pause();
       
     StopAllSongs();
     
@@ -626,6 +660,10 @@ void keyPressed(){
     bgX2 = -width;
     StopAllSongs();
     
+    seMenuConfirm.rewind();
+    seMenuConfirm.pause();
+    seMenuCancel.rewind();
+    seMenuCancel.pause();
     seMenuCancel.play();
     gameState = 1;
     charID = 0;
@@ -638,6 +676,9 @@ void keyPressed(){
     bgX1 = 0;
     bgX2 = -width;
     StopAllSongs();
+    
+    seMenuCancel.rewind();
+    seMenuCancel.pause();
     
     seMenuCancel.play();
     gameState = 1;
@@ -743,10 +784,6 @@ void keyPressed(){
       //Goin' Right
       playerRight = true;
     }
-    if(key == 'k' || key == 'K'){
-      //Attacking
-      playerAction = true;
-    }
     if(key == 'P' || key == 'p'){
       //Next Character
       if(showColl == false)
@@ -760,20 +797,29 @@ void keyPressed(){
         dA = 0;
       }
     }
-  
-    if(key == 'r' || key == 'R')
+    
+    if(roundState != 3)
     {
-      healthPlayer = 0;
-      //isGameOver = true;
-      //Game Over Sounds
-      seDeath.rewind();
-      seDeath.pause();
-      seInskiDeath.rewind();
-      seInskiDeath.pause();
-      seFoxyDeath.rewind();
-      seFoxyDeath.pause();
-      seTouhouDeath.rewind();
-      seTouhouDeath.pause();
+      if(key == 'r' || key == 'R')
+      {
+        healthPlayer = 0;
+        //isGameOver = true;
+        //Game Over Sounds
+        seDeath.rewind();
+        seDeath.pause();
+        seInskiDeath.rewind();
+        seInskiDeath.pause();
+        seFoxyDeath.rewind();
+        seFoxyDeath.pause();
+        seTouhouDeath.rewind();
+        seTouhouDeath.pause();
+      }
+      
+      if(key == 'k' || key == 'K')
+      {
+      //Attacking
+      playerAction = true;
+      }
     }
   }
   //The Secrets Input
@@ -904,9 +950,13 @@ void keyReleased(){
       //Not Goin' Right
       playerRight = false;
     }
-    if(key == 'k' || key == 'K'){
-      //Not Attacking
-      playerAction = false;
+    if(roundState != 3)
+    {
+      if(key == 'k' || key == 'K')
+      {
+        //Not Attacking
+        playerAction = false;
+      }
     }
   }
 }

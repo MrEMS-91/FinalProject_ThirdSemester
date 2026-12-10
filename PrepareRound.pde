@@ -13,5 +13,13 @@ void PrepareRound()
   roundStartX1 = 0;
   bgX2 = width;
   bgX4 = width*2;
-  score = 0;
+  score = 25000;
+  roundState = 0;
+  bossTimer = 6000; //Debugging
+  
+  bossFightY1 = -(height/2);
+  bossFightY2 = height/2;
+  bossFightX1 = -width;
+  
+  levelTimer = 400;
 }

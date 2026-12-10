@@ -1,4 +1,5 @@
 void MainMenu(){
+  imageMode(CORNER);
   bgSpeedX1 = 8;
   
   pAX = width-630;
@@ -18,10 +19,10 @@ void MainMenu(){
   
   image(MenuFG, 0, 0);
   
-  textAlign(LEFT);
+  textAlign(CENTER);
   fill(255);
   textSize(120);
-  text("THE FIGHTERS OF THE EARTH", 120, (height/5)*1);
+  text("EARTH FIGHTERS", (width/5)*2, (height/5)*1.5);
   if(charID == 0) //Mr Cloud
   {
     image(charTextC, pAX-670, pAY+320);

@@ -21,12 +21,12 @@ void PreloadAssets(){
   }
   
   //Character Texts
-  charTextC = loadImage("data/Images/UI/Menus/Locked_Text.png");
+  charTextC = loadImage("data/Images/UI/Menus/PlaceHolder_Text.png");
   charTextS = loadImage("data/Images/UI/Menus/Shinya_Text.png");
-  charTextI = loadImage("data/Images/UI/Menus/Locked_Text.png");
+  charTextI = loadImage("data/Images/UI/Menus/PlceHolder_Text.png");
   charTextF = loadImage("data/Images/UI/Menus/Foxy_Text.png");
-  charTextM = loadImage("data/Images/UI/Menus/Locked_Text.png");
-  charTextU = loadImage("data/Images/UI/Menus/Locked_Text.png");
+  charTextM = loadImage("data/Images/UI/Menus/PlaceHolder_Text.png");
+  charTextU = loadImage("data/Images/UI/Menus/PlaceHolder_Text.png");
   charTextL = loadImage("data/Images/UI/Menus/Locked_Text.png");
   
   //character Portraits
@@ -47,6 +47,11 @@ void PreloadAssets(){
   portraitU2 = loadImage("data/Images/UI/HUD/Portrait_Sakuya_2.png");
   portraitU3 = loadImage("data/Images/UI/HUD/Portrait_Sakuya_Locked.png");
   
+  portraitT = loadImage("data/Images/UI/HUD/Portrait_Template.png");
+  
+  portraitB1 = loadImage("data/Images/UI/HUD/Portrait_BossTemplateSize.png");
+  portraitB2 = loadImage("data/Images/UI/HUD/Portrait_BossTemplateSize.png");
+  
   //HUD Effects
   RoundStartTop = loadImage("data/Images/UI/TitleCards/RoundStartTop.png");
   RoundStartText = loadImage("data/Images/UI/TitleCards/RoundStartText.png");
@@ -58,6 +63,15 @@ void PreloadAssets(){
   LowHealthEffect2 = loadImage("data/Images/UI/HUD/LowHealthEffect_ALT.png");
   CRTEffect1 = loadImage("data/Images/UI/HUD/CRT TV Effect 1.png");
   CRTEffect2 = loadImage("data/Images/UI/HUD/CRT TV Effect 2.png");
+  blackSquare = loadImage("data/Images/UI/HUD/Black Square.png");
+  
+  //Player & Boss HUD
+  hudWeaponR = loadImage("data/Images/UI/HUD/Weapon_ActiveR.png");
+  hudWeaponB = loadImage("data/Images/UI/HUD/Weapon_ActiveB.png");
+  hudWeaponG = loadImage("data/Images/UI/HUD/Weapon_ActiveG.png");
+  hudWeaponY = loadImage("data/Images/UI/HUD/Weapon_ActiveY.png");
+  hudWeaponP = loadImage("data/Images/UI/HUD/Weapon_ActiveP.png");
+  hudWeaponI = loadImage("data/Images/UI/HUD/Weapon_Inactive.png");
   
   //SoundTest Stuff
   CheckersBGblue = loadImage("data/Images/UI/Menus/Checker_Texture_Blue.png");

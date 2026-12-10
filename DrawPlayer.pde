@@ -23,6 +23,6 @@ void DrawPlayer(){
   
   fill(0,255,255, dA);
   rect(playerX - playerCollCoordX, playerY - playerCollCoordY, playerCollX, playerCollY);
-  playerX = constrain(playerX, 40, width-40);
-  playerY = constrain(playerY, 40, width-40); 
+  playerX = constrain(playerX, 40, width-playerCollCoordX);
+  playerY = constrain(playerY, 40, height-playerCollCoordY); 
 }

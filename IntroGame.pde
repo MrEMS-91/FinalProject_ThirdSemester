@@ -8,9 +8,9 @@ void IntroGame(){
   text("The Following Project is on a Demo State", width/2, (height/5)*1.75);
   text("which means, there are some content that may", width/2, (height/5)*2);
   text("or may not appear on the Final Build of the Project.", width/2, (height/5)*2.25);
-  text("This B-Day Build (aka the Dec15 Demo Build) was originally", width/2, (height/5)*2.75);
-  text("made in less than a week and a half for the", width/2, (height/5)*3);
-  text("Programming's Subject, so maybe this contain", width/2, (height/5)*3.25);
+  text("This B-Day Build (aka the Dec15 Demo Build) was", width/2, (height/5)*2.75);
+  text("originally made in less than a week and a half for", width/2, (height/5)*3);
+  text("the Programming's Subject, so maybe this contain", width/2, (height/5)*3.25);
   text("some small bugs and issues.", width/2, (height/5)*3.5);
   text("Please enjoy and Have fun with this Demo :D", width/2, (height/5)*4);
   

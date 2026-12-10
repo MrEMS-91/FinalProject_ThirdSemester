@@ -1,4 +1,5 @@
-void CharStats(){
+void CharStats()
+{
   if(hardCore == false)
   {
     healthBoss = 50;

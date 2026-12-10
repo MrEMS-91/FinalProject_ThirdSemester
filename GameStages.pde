@@ -1,4 +1,6 @@
 void GameStages(){
+  imageMode(CORNER);
+  
   bgSpeedX1 = 2;
   bgSpeedX2 = 16;
   bgSpeedX3 = width/12;

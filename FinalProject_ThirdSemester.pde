@@ -43,11 +43,47 @@ float playerCollY = 120;
 float playerCollCoordX = playerCollX/2;
 float playerCollCoordY = playerCollY/2;
 boolean playerLeft, playerRight, playerUp, playerDown, playerAction;
+int invulnerable;
+int healthPlayer;
+float weaponID;
+float[] disparoX = new float[20];
+float[] disparoY = new float[20];
+boolean[] disparoActivo = new boolean[20];
+
 boolean soundTestPlay;
 float soundTestID;
-float weaponID;
-float weaponEnemy1, weaponEnemyBoss1;
-int healthPlayer;
+
+// Enemigo 1
+float enemigoColl = 80;
+float[] enemigoX = new float[3];
+float[] enemigoY = new float[3];
+boolean[] enemigoActivo = new boolean[3];
+int[] esperaEnemigo = new int[3];
+
+// Enemigo 2
+float bombaColl = 90;
+float[] bombaX = new float[3];
+float[] bombaY = new float[3];
+boolean[] bombaActiva = new boolean[3];
+int[] esperaBomba = new int[3];
+
+// BALAS ENEMIGAS
+float[] balaX = new float[3];
+float[] balaY = new float[3];
+float[] balaVX = new float[3];
+float[] balaVY = new float[3];
+boolean[] balaActiva = new boolean[3];
+
+int[] contador = new int[3];
+int[] tiempoDisparo = new int[3];
+
+//BOSSFIGHT
+float bossX;
+float bossY;
+float Boss1CollX = 200;
+float Boss1CollY = 150;
+float weaponEnemyBoss1;
+
 int pAX, pAY, pASX = 583, pASY = 700;
 int dA = 0;
 boolean showColl;
@@ -225,7 +261,7 @@ void draw(){
     }
 
     DrawPlayer();
-    DrawScore();
+    DrawBulletPlayer();
     
     
     if(roundState == 0)
@@ -315,6 +351,11 @@ void draw(){
       {
         musBossFight.cue(musBossFightLoopStart);
       }
+      
+      if(healthBoss <= 0)
+      {
+        roundState = 3;
+      }
     }
     else if(roundState == 2) //THE SECRET BOSSFIGHT!
     {
@@ -325,6 +366,12 @@ void draw(){
       if(musPinchModeBossFight.position() >= musPinchModeBossFightLoopEnd)
       {
         musPinchModeBossFight.cue(musPinchModeBossFightLoopStart);
+      }
+      
+      if(healthBoss <= 0)
+      {
+        roundState = 3;
+        playerAction = false;
       }
     }
     else if(roundState == 3) //YAY, YOU WON!!
@@ -348,10 +395,23 @@ void draw(){
         a = 255;
       }
     }
+    
+    DrawScore();
   }
   else if(gameState == 3) //Game Over
   {
     StopAllSongs();
+    
+    for (int i = 0; i < 3; i++) {
+      enemigoActivo[i] = false;
+      bombaActiva[i] = false;
+      balaActiva[i] = false;
+    }
+    for (int i = 0; i < 20; i++) {
+
+    disparoActivo[i] = false;
+    }
+    
     background(0);
     GameOver();
     if(charID == 3)

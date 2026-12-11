@@ -31,7 +31,7 @@ void DrawScore(){
       fill(255, 0, 0);
       if(hardCore == true)
       {
-        rect((width/5)*2.35, 75, healthBoss*16, 50);
+        rect((width/5)*2.05, 75, healthBoss*16, 50);
       }
       else
       {
@@ -43,7 +43,7 @@ void DrawScore(){
       noFill();
       if(hardCore == true)
       {
-        rect((width/5)*2.35, 75, 1200, 50);
+        rect((width/5)*2.05, 75, 1200, 50);
       }
       else
       {

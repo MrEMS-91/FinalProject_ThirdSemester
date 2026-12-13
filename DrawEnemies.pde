@@ -1,6 +1,7 @@
+
 void DrawEnemies(){
-  
-  // Enemigo1
+
+  // ENEMY 1
   for (int i = 0; i < 3; i++) {
 
     if (enemigoActivo[i]) {
@@ -15,8 +16,11 @@ void DrawEnemies(){
         enemigoY[i] += dy/distancia * 2;
       }
 
-      fill(255, 0, 0);
-      circle(enemigoX[i], enemigoY[i], 50);
+      // DIBUJAR IMAGEN ENEMY 1
+      image(imgenemy1,
+            enemigoX[i] - 50,
+            enemigoY[i] - 50,
+            200, 200);
 
     } else {
 
@@ -34,15 +38,18 @@ void DrawEnemies(){
   }
 
 
-  // Enemigo 2
+  // ENEMY 2
   for (int i = 0; i < 3; i++) {
 
     if (bombaActiva[i]) {
 
       bombaY[i] += 2;
 
-      fill(150, 0, 200);
-      circle(bombaX[i], bombaY[i], 65);
+      // DIBUJAR IMAGEN ENEMY 2
+      image(imgenemy2,
+            bombaX[i] - 50,
+            bombaY[i] - 50,
+            200, 200);
 
       contador[i]++;
 
@@ -91,7 +98,7 @@ void DrawEnemies(){
   }
 
 
-  // Bala enemigo 2
+  // BALA ENEMIGO 2
   for (int i = 0; i < 3; i++) {
 
     if (balaActiva[i]) {
@@ -102,8 +109,10 @@ void DrawEnemies(){
       fill(255, 150, 0);
       circle(balaX[i], balaY[i], 20);
 
-      // Colision bala enemigo 2
-      if (dist(balaX[i], balaY[i],playerX + playerCollCoordX, playerY + playerCollCoordY) < 21) {
+      if (dist(balaX[i], balaY[i],
+          playerX + playerCollCoordX,
+          playerY + playerCollCoordY) < 21) {
+
         GotPlayerHit();
         balaActiva[i] = false;
       }
@@ -117,26 +126,32 @@ void DrawEnemies(){
   }
 
 
-  // Colision enemigo 1
+  // COLISION ENEMY 1
   for (int i = 0; i < 3; i++) {
 
-    if (enemigoActivo[i] && dist(playerX + playerCollCoordX, playerY + playerCollCoordY, enemigoX[i], enemigoY[i]) < 45) {
+    if (enemigoActivo[i] &&
+        dist(playerX + playerCollCoordX,
+        playerY + playerCollCoordY,
+        enemigoX[i], enemigoY[i]) < 45) {
 
       GotPlayerHit();
     }
   }
 
 
-  // Colision enemigo 2
+  // COLISION ENEMY 2
   for (int i = 0; i < 3; i++) {
 
-    if (bombaActiva[i] && dist(playerX + playerCollCoordX, playerY + playerCollCoordY, bombaX[i], bombaY[i]) < 53) {
+    if (bombaActiva[i] &&
+        dist(playerX + playerCollCoordX,
+        playerY + playerCollCoordY,
+        bombaX[i], bombaY[i]) < 53) {
+
       GotPlayerHit();
     }
   }
-  
-  
-  
+
+
   if(healthPlayer <= 0)
   {
     StopAllSongs();

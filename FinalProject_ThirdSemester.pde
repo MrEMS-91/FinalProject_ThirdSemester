@@ -59,6 +59,7 @@ float[] enemigoX = new float[3];
 float[] enemigoY = new float[3];
 boolean[] enemigoActivo = new boolean[3];
 int[] esperaEnemigo = new int[3];
+PImage imgenemy1; //---------------------------------------------------------------------------------------------------------------
 
 // Enemigo 2
 float bombaColl = 90;
@@ -66,6 +67,7 @@ float[] bombaX = new float[3];
 float[] bombaY = new float[3];
 boolean[] bombaActiva = new boolean[3];
 int[] esperaBomba = new int[3];
+PImage imgenemy2; //---------------------------------------------------------------------------------------------------------------
 
 // BALAS ENEMIGAS
 float[] balaX = new float[3];
@@ -210,7 +212,10 @@ void setup(){
   
   PreloadSounds();
   PreloadAssets();
-  
+
+  //Carga imagenes Enemy1-Enemy2------------------------------------------------------------------------------------------------------------------------
+  imgenemy1 = loadImage("Enemy1.png");
+  imgenemy2 = loadImage("Enemy2.png");
 }
 
 void draw(){

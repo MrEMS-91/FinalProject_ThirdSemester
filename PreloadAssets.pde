@@ -87,4 +87,9 @@ void PreloadAssets(){
   AlbumArtGINGAFORCE = loadImage("data/Images/AlbumArts/AlbumArtGINGAFORCE.png");
   AlbumArtTouhou6 = loadImage("data/Images/AlbumArts/AlbumArtTouhou6New.png");
   AlbumArtTouhou8 = loadImage("data/Images/AlbumArts/AlbumArtTouhou8.png");
+
+  //ENEMIGOS y BOSS --------------------------------------------------------------------------------------------------------------------------------
+  imgenemy1 = loadImage("Images/Enemy1/Enemy1(1).png");
+  imgenemy2 = loadImage("Images/Enemy2(1)/Enemy2 (1).png");
+  
 }

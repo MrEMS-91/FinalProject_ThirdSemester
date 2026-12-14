@@ -90,7 +90,7 @@ int dA = 0;
 boolean showColl;
 float bossTimer;
 float levelTimer = 255;
-PImage Boss;
+PImage[] Boss = new Pimage[10];
 
 //Game Variables
 int gameState;
@@ -212,8 +212,7 @@ void setup(){
   
   PreloadSounds();
   PreloadAssets();
-  
-  //CARGA ENEMIGOS --------------------------------------------------------------------------------------------------------------------------------
+ //CARGA ENEMIGOS y BOSS --------------------------------------------------------------------------------------------------------------------------------
   imgenemy1 = loadImage("Images/Enemy1/Enemy1(1).png");
   imgenemy2 = loadImage("Images/Enemy2(1)/Enemy2 (1).png");
 }

@@ -84,13 +84,13 @@ float bossX;
 float bossY;
 float Boss1CollX = 200;
 float Boss1CollY = 150;
-float weaponEnemyBoss1;
 
 int pAX, pAY, pASX = 583, pASY = 700;
 int dA = 0;
 boolean showColl;
 float bossTimer;
 float levelTimer = 255;
+PImage Boss;
 
 //Game Variables
 int gameState;

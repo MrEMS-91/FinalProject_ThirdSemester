@@ -212,9 +212,6 @@ void setup(){
   
   PreloadSounds();
   PreloadAssets();
- //CARGA ENEMIGOS y BOSS --------------------------------------------------------------------------------------------------------------------------------
-  imgenemy1 = loadImage("Images/Enemy1/Enemy1(1).png");
-  imgenemy2 = loadImage("Images/Enemy2(1)/Enemy2 (1).png");
 }
 
 void draw(){

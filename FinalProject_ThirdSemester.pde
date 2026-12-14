@@ -214,8 +214,8 @@ void setup(){
   PreloadAssets();
   
   //CARGA ENEMIGOS --------------------------------------------------------------------------------------------------------------------------------
-  imgenemy1 = loadImage("Enemy1(1).png");
-  imgenemy2 = loadImage("Enemy2 (1).png");
+  imgenemy1 = loadImage("Images/Enemy1/Enemy1(1).png");
+  imgenemy2 = loadImage("Images/Enemy2(1)/Enemy2 (1).png");
 }
 
 void draw(){
